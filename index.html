@@ -127,17 +127,17 @@
                             <option value="cuidado-temporal">Cuidado temporal</option>
                         </select></div>
                     <div class="form-field"><label for="zona">Zona</label><select class="select" id="zona">
-                            <option>Barranquilla · Todas las zonas</option>
-                            <option>Norte</option>
-                            <option>Centro</option>
-                            <option>Sur</option>
+                            <option value="all">Barranquilla · Todas las zonas</option>
+                            <option value="norte">Norte</option>
+                            <option value="centro">Centro</option>
+                            <option value="sur">Sur</option>
                         </select></div><a href="#resultados" class="button button--primary"><svg class="icon"
                             viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M4 7h16M7 12h10m-7 5h4" />
                         </svg> Ver opciones</a>
                 </div>
                 <div class="service-grid" id="resultados">
-                    <article class="service-card card" data-category="veterinaria">
+                    <article class="service-card card" data-category="veterinaria" data-zone="norte">
                         <div class="service-card__art"><img src="assets/service-vet.svg"
                                 alt="Ilustración decorativa del servicio veterinaria" loading="lazy"></div>
                         <div class="service-card__body">
@@ -155,7 +155,7 @@
                                     </svg></a></div>
                         </div>
                     </article>
-                    <article class="service-card card" data-category="peluqueria">
+                    <article class="service-card card" data-category="peluqueria" data-zone="centro">
                         <div class="service-card__art"><img src="assets/service-groom.svg"
                                 alt="Ilustración decorativa del servicio peluquería" loading="lazy"></div>
                         <div class="service-card__body">
@@ -173,7 +173,7 @@
                                     </svg></a></div>
                         </div>
                     </article>
-                    <article class="service-card card" data-category="paseos">
+                    <article class="service-card card" data-category="paseos" data-zone="norte">
                         <div class="service-card__art"><img src="assets/service-walk.svg"
                                 alt="Ilustración decorativa del servicio paseos" loading="lazy"></div>
                         <div class="service-card__body">
@@ -192,7 +192,7 @@
                         </div>
                     </article>
                 </div>
-                <p id="sin-resultados" class="empty-results" role="status" hidden>No hay servicios disponibles para esta categoría.</p>
+                <p id="sin-resultados" class="empty-results" role="status" hidden>No hay servicios disponibles con estos filtros.</p>
                 <div class="explainer">
                     <div>
                         <h3>Solicitar no es lo mismo que reservar.</h3>
@@ -226,21 +226,28 @@
     </footer>
     <script>
         const filtroCategoria = document.querySelector('#categoria');
+        const filtroZona = document.querySelector('#zona');
         const tarjetasServicio = document.querySelectorAll('#resultados [data-category]');
         const mensajeSinResultados = document.querySelector('#sin-resultados');
 
-        filtroCategoria.addEventListener('change', () => {
+        const filtrarServicios = () => {
             const categoriaSeleccionada = filtroCategoria.value;
+            const zonaSeleccionada = filtroZona.value;
             let serviciosVisibles = 0;
 
             tarjetasServicio.forEach((tarjeta) => {
-                const mostrar = categoriaSeleccionada === 'all' || tarjeta.dataset.category === categoriaSeleccionada;
+                const coincideCategoria = categoriaSeleccionada === 'all' || tarjeta.dataset.category === categoriaSeleccionada;
+                const coincideZona = zonaSeleccionada === 'all' || tarjeta.dataset.zone === zonaSeleccionada;
+                const mostrar = coincideCategoria && coincideZona;
                 tarjeta.hidden = !mostrar;
                 if (mostrar) serviciosVisibles += 1;
             });
 
             mensajeSinResultados.hidden = serviciosVisibles > 0;
-        });
+        };
+
+        filtroCategoria.addEventListener('change', filtrarServicios);
+        filtroZona.addEventListener('change', filtrarServicios);
     </script>
 </body>
 
