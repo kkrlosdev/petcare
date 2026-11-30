@@ -120,11 +120,11 @@
                 <div class="search-panel">
                     <div class="form-field"><label for="categoria">Categoría</label><select class="select"
                             id="categoria">
-                            <option>Todas las categorías</option>
-                            <option>Veterinaria</option>
-                            <option>Peluquería</option>
-                            <option>Paseos</option>
-                            <option>Cuidado temporal</option>
+                            <option value="all">Todas las categorías</option>
+                            <option value="veterinaria">Veterinaria</option>
+                            <option value="peluqueria">Peluquería</option>
+                            <option value="paseos">Paseos</option>
+                            <option value="cuidado-temporal">Cuidado temporal</option>
                         </select></div>
                     <div class="form-field"><label for="zona">Zona</label><select class="select" id="zona">
                             <option>Barranquilla · Todas las zonas</option>
@@ -137,7 +137,7 @@
                         </svg> Ver opciones</a>
                 </div>
                 <div class="service-grid" id="resultados">
-                    <article class="service-card card">
+                    <article class="service-card card" data-category="veterinaria">
                         <div class="service-card__art"><img src="assets/service-vet.svg"
                                 alt="Ilustración decorativa del servicio veterinaria" loading="lazy"></div>
                         <div class="service-card__body">
@@ -155,7 +155,7 @@
                                     </svg></a></div>
                         </div>
                     </article>
-                    <article class="service-card card">
+                    <article class="service-card card" data-category="peluqueria">
                         <div class="service-card__art"><img src="assets/service-groom.svg"
                                 alt="Ilustración decorativa del servicio peluquería" loading="lazy"></div>
                         <div class="service-card__body">
@@ -173,7 +173,7 @@
                                     </svg></a></div>
                         </div>
                     </article>
-                    <article class="service-card card">
+                    <article class="service-card card" data-category="paseos">
                         <div class="service-card__art"><img src="assets/service-walk.svg"
                                 alt="Ilustración decorativa del servicio paseos" loading="lazy"></div>
                         <div class="service-card__body">
@@ -192,6 +192,7 @@
                         </div>
                     </article>
                 </div>
+                <p id="sin-resultados" class="empty-results" role="status" hidden>No hay servicios disponibles para esta categoría.</p>
                 <div class="explainer">
                     <div>
                         <h3>Solicitar no es lo mismo que reservar.</h3>
@@ -223,6 +224,24 @@
                 ficticios.</small>
         </div>
     </footer>
+    <script>
+        const filtroCategoria = document.querySelector('#categoria');
+        const tarjetasServicio = document.querySelectorAll('#resultados [data-category]');
+        const mensajeSinResultados = document.querySelector('#sin-resultados');
+
+        filtroCategoria.addEventListener('change', () => {
+            const categoriaSeleccionada = filtroCategoria.value;
+            let serviciosVisibles = 0;
+
+            tarjetasServicio.forEach((tarjeta) => {
+                const mostrar = categoriaSeleccionada === 'all' || tarjeta.dataset.category === categoriaSeleccionada;
+                tarjeta.hidden = !mostrar;
+                if (mostrar) serviciosVisibles += 1;
+            });
+
+            mensajeSinResultados.hidden = serviciosVisibles > 0;
+        });
+    </script>
 </body>
 
 </html>
