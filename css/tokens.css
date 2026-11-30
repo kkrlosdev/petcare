@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root {
+  --pc-forest:#245C50; --pc-forest-dark:#173F38; --pc-forest-light:#337968;
+  --pc-sage:#A8C8B5; --pc-sage-light:#E6F0E8; --pc-cream:#F7F3EA;
+  --pc-white:#FFFFFF; --pc-terracotta:#C57C56; --pc-terracotta-light:#F8E8DE;
+  --pc-ink:#24332F; --pc-muted:#66736E; --pc-border:#E4E7E0;
+  --pc-amber:#FFF1D6; --pc-amber-text:#946321; --pc-green:#DFF2E8;
+  --pc-green-text:#28664C; --pc-red:#FBEAEA; --pc-red-text:#9F4545;
+  --pc-shadow:0 18px 50px rgba(23,63,56,.07); --pc-shadow-sm:0 5px 16px rgba(23,63,56,.045);
+  --pc-space-1:4px; --pc-space-2:8px; --pc-space-3:12px; --pc-space-4:16px;
+  --pc-space-6:24px; --pc-space-8:32px; --pc-space-12:48px;
+  --pc-radius-s:8px; --pc-radius-m:12px; --pc-radius-l:20px; --pc-radius-xl:28px;
+  --pc-font-heading:'Manrope',system-ui,-apple-system,sans-serif;
+  --pc-font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --pc-container:1180px;
+}
