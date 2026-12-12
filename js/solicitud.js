@@ -10,27 +10,42 @@ function actualizarFechaMinima() {
     campoFecha.min = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
-actualizarFechaMinima();
+const seleccion = obtenerServicioSeleccionado();
 
-formulario.addEventListener("submit", (evento) => {
-    evento.preventDefault();
+if (!seleccion) {
+    window.location.replace("../index.html#servicios");
+} else {
+    const enlaceFicha = document.querySelector("#enlace-ficha");
+    enlaceFicha.textContent = seleccion.nombre;
+    enlaceFicha.search = window.location.search;
+    document.querySelector("#resumen-proveedor").textContent = seleccion.nombre;
+    document.querySelector("#resumen-descripcion").textContent = seleccion.resumen;
+    document.querySelector("#resumen-servicio").textContent = `${seleccion.categoria} · ${seleccion.servicio}`;
+    document.querySelector("#resumen-zona").textContent = `Barranquilla · ${seleccion.zona}`;
+
     actualizarFechaMinima();
-    if (!formulario.reportValidity()) return;
 
-    try {
-        guardarSolicitud({
-            id: crypto.randomUUID(),
-            servicio: "Clínica Huellas",
-            mascota: campoMascota.value,
-            fecha: campoFecha.value,
-            hora: campoHora.value,
-            nota: campoNota.value,
-            estado: "pending",
-        });
-    } catch {
-        mensajeError.textContent = "No se pudo guardar la solicitud en este navegador.";
-        return;
-    }
+    formulario.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+        actualizarFechaMinima();
+        if (!formulario.reportValidity()) return;
 
-    window.location.assign("mis-solicitudes.html");
-});
+        try {
+            guardarSolicitud({
+                id: crypto.randomUUID(),
+                proveedor: seleccion.nombre,
+                servicio: seleccion.servicio,
+                mascota: campoMascota.value,
+                fecha: campoFecha.value,
+                hora: campoHora.value,
+                nota: campoNota.value,
+                estado: "pending",
+            });
+        } catch {
+            mensajeError.textContent = "No se pudo guardar la solicitud en este navegador.";
+            return;
+        }
+
+        window.location.assign("mis-solicitudes.html");
+    });
+}

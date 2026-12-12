@@ -23,7 +23,12 @@ try {
 const solicitudes = registros.map((solicitud) => {
     const tarjeta = plantillaSolicitud.content.firstElementChild.cloneNode(true);
     tarjeta.dataset.status = solicitud.estado;
-    tarjeta.querySelector("h3").textContent = solicitud.servicio;
+    tarjeta.querySelector("h3").textContent = solicitud.proveedor ?? solicitud.servicio;
+    if (solicitud.proveedor) {
+        const servicio = tarjeta.querySelector("[data-servicio]");
+        servicio.textContent = solicitud.servicio;
+        servicio.hidden = false;
+    }
     const nota = tarjeta.querySelector("[data-nota]");
     nota.textContent = solicitud.nota;
     nota.hidden = !solicitud.nota;

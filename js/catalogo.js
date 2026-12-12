@@ -1,0 +1,55 @@
+const catalogo = {
+    "clinica-huellas": {
+        nombre: "Clínica Huellas",
+        servicio: "Consulta veterinaria general",
+        categoria: "Veterinaria",
+        zona: "Norte",
+        horario: "Lunes a sábado · 8:00 a. m. a 6:00 p. m.",
+        imagen: "service-vet.svg",
+        resumen: "Consulta presencial para revisar la salud de perros y gatos en Barranquilla.",
+        descripcion: "Atención preventiva y seguimiento de molestias leves, desde cambios en el apetito hasta dudas sobre el cuidado diario.",
+        procedimientos: "Examen físico general, control de peso, revisión del carné de vacunas y orientación sobre desparasitación.",
+        modalidad: "En el consultorio, el equipo revisa los antecedentes y examina a la mascota. Al final explica qué observar en casa y cuándo volver.",
+        profesionales: "Laura Méndez, médica veterinaria · Camilo Pardo, auxiliar veterinario.",
+        mascotas: "Perros y gatos de todas las razas y tamaños, incluidos mestizos.",
+        condiciones: "Trae a tu perro con correa o a tu gato en guacal. Lleva el carné de vacunas si lo tienes. Las urgencias requieren atención inmediata en otro centro.",
+        duracion: "25 a 35 minutos",
+    },
+    "patitas-estilo": {
+        nombre: "Patitas & Estilo",
+        servicio: "Baño y corte canino",
+        categoria: "Peluquería",
+        zona: "Centro",
+        horario: "Martes a sábado · 9:00 a. m. a 5:00 p. m.",
+        imagen: "service-groom.svg",
+        resumen: "Baño y arreglo de pelaje para perros en un salón del centro de Barranquilla.",
+        descripcion: "Sesiones individuales de higiene y arreglo, adaptadas al tipo de pelo y a la tolerancia del perro al manejo.",
+        procedimientos: "Baño, secado, cepillado, corte higiénico y recorte de uñas cuando el perro lo tolera.",
+        modalidad: "El equipo revisa el pelaje al recibir al perro y acuerda el corte con la persona responsable para facilitar el cuidado en casa.",
+        profesionales: "Mariana Torres, peluquera canina · Diego Ríos, asistente de baño y secado.",
+        mascotas: "Perros de razas pequeñas y medianas, como schnauzer o beagle, y mestizos de hasta 20 kg.",
+        condiciones: "Avisa si tu perro se altera con el secador. Los casos con heridas abiertas o irritación visible se remiten a consulta veterinaria.",
+        duracion: "60 a 90 minutos",
+    },
+    "rutas-con-cola": {
+        nombre: "Rutas con Cola",
+        servicio: "Paseo canino individual",
+        categoria: "Paseos",
+        zona: "Norte",
+        horario: "Lunes a sábado · 8:00 a. m. a 5:00 p. m.",
+        imagen: "service-walk.svg",
+        resumen: "Paseo individual con correa por parques y calles de la zona norte de Barranquilla.",
+        descripcion: "Caminatas a ritmo moderado con pausas para olfatear y descansar, según la energía y la movilidad del perro.",
+        procedimientos: "Recorrido con correa, pausas de hidratación y ejercicios sencillos de atención durante el paseo.",
+        modalidad: "El paseador recoge al perro en el domicilio y lo devuelve al terminar. El recorrido se ajusta al clima y busca ofrecer actividad física regular.",
+        profesionales: "Andrés Salcedo, paseador canino · Valeria Gómez, coordinadora de rutas.",
+        mascotas: "Perros pequeños, medianos y grandes de cualquier raza, incluidos mestizos, hasta 35 kg.",
+        condiciones: "Se requiere arnés ajustado y correa fija. Se evalúa antes a perros que reaccionan al tráfico o a otros animales. Con calor intenso se reprograma.",
+        duracion: "30 a 45 minutos",
+    },
+};
+
+function obtenerServicioSeleccionado() {
+    const id = new URLSearchParams(window.location.search).get("servicio");
+    return Object.hasOwn(catalogo, id) ? catalogo[id] : null;
+}

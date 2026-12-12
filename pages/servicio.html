@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#245C50">
     <meta name="description" content="PetCare: prototipo visual académico de gestión de servicios para mascotas.">
-    <title>Clínica Huellas · PetCare</title>
+    <title>Ficha del servicio · PetCare</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 
@@ -31,35 +31,45 @@
         <div class="container">
             <div class="page-top">
                 <div class="breadcrumbs"><a href="../index.html">Inicio</a> / <a
-                        href="../index.html#servicios">Servicios</a> / Clínica Huellas</div><span
-                    class="eyebrow">Veterinaria · Zona norte</span>
-                <h1>Clínica Huellas</h1>
-                <p>Atención veterinaria general para perros y gatos en Barranquilla.</p>
+                        href="../index.html#servicios">Servicios</a> / <span data-ficha="nombre"></span></div>
+                <span class="eyebrow" data-ficha="categoria"></span>
+                <h1 data-ficha="nombre"></h1>
+                <p data-ficha="resumen"></p>
             </div>
             <div class="page-main inner-layout">
                 <div>
-                    <div class="detail-cover"><img src="../assets/service-vet.svg"
-                            alt="Ilustración de consulta veterinaria"></div>
+                    <div class="detail-cover"><img alt=""></div>
                     <section class="card detail-main">
-                        <h2>Sobre este servicio</h2>
-                        <p>Consulta general, orientación preventiva y seguimiento básico para el bienestar de tu
-                            mascota. Conoce el servicio y envía una solicitud al proveedor para confirmar si puede
-                            atenderte en la fecha elegida.</p>
+                        <h2 data-ficha="servicio"></h2>
+                        <p data-ficha="descripcion"></p>
+                        <div class="info-list">
+                            <div class="info-row"><div><strong>Especialidades y procedimientos</strong><br>
+                                <span data-ficha="procedimientos"></span></div></div>
+                            <div class="info-row"><div><strong>Cómo se presta el servicio</strong><br>
+                                <span data-ficha="modalidad"></span></div></div>
+                            <div class="info-row"><div><strong>Profesionales responsables</strong><br>
+                                <span data-ficha="profesionales"></span></div></div>
+                            <div class="info-row"><div><strong>Mascotas admitidas</strong><br>
+                                <span data-ficha="mascotas"></span></div></div>
+                            <div class="info-row"><div><strong>Condiciones de atención</strong><br>
+                                <span data-ficha="condiciones"></span></div></div>
+                            <div class="info-row"><div><strong>Duración aproximada</strong><br>
+                                <span data-ficha="duracion"></span></div></div>
+                        </div>
                         <hr class="separator" style="border:0;border-top:1px solid var(--pc-border);margin:27px 0">
                         <h2>Información del establecimiento</h2>
                         <div class="info-list">
                             <div class="info-row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
                                     <circle cx="12" cy="10" r="2.5" />
-                                </svg><span><strong>Ubicación</strong><br>Barranquilla, zona norte</span></div>
+                                </svg><span><strong>Ubicación</strong><br>Barranquilla · <span data-ficha="zona"></span></span></div>
                             <div class="info-row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                     <circle cx="12" cy="12" r="9" />
                                     <path d="M12 7v5l3 2" />
-                                </svg><span><strong>Horario publicado</strong><br>Lunes a sábado · 8:00 a. m. a 6:00 p.
-                                    m.</span></div>
+                                </svg><span><strong>Horario publicado</strong><br><span data-ficha="horario"></span></span></div>
                             <div class="info-row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M6 3v8a5 5 0 0 0 10 0V3M4 3h4M14 3h4M16 11v3a4 4 0 0 0 8 0" />
-                                </svg><span><strong>Categoría</strong><br>Veterinaria</span></div>
+                                </svg><span><strong>Categoría</strong><br><span data-ficha="categoria"></span></span></div>
                             <div class="info-row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                     <rect x="2" y="4" width="20" height="16" rx="2" />
                                     <path d="m3 6 9 8 9-8" />
@@ -74,8 +84,8 @@
                             <path d="m9 12 2 2 4-4" />
                         </svg> Ficha informativa</span>
                     <h3 style="margin-top:18px">¿Quieres solicitar una atención?</h3>
-                    <p>Elige tu mascota y propone una fecha y una hora. El proveedor podrá aceptar o rechazar la
-                        solicitud.</p><a class="button button--primary button--wide" href="solicitud.html">Enviar
+                    <p>Elige tu mascota y propón una fecha y hora para guardar la solicitud en este navegador.</p><a
+                        id="enlace-solicitud" class="button button--primary button--wide" href="solicitud.html">Enviar
                         solicitud <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M4 12h16m-7-7 7 7-7 7" />
                         </svg></a>
@@ -108,6 +118,8 @@
                 ficticios.</small>
         </div>
     </footer>
+    <script src="../js/catalogo.js"></script>
+    <script src="../js/servicio.js"></script>
 </body>
 
 </html>

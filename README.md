@@ -1,6 +1,6 @@
 # PetCare — Maqueta visual HTML, CSS y JavaScript
 
-Prototipo académico del MVP de **PetCare**, basada en la identidad y wireframes construidos en Figma.
+Prototipo académico del MVP de **PetCare**, basado en la identidad y wireframes construidos en Figma.
 
 ## Abrir
 
@@ -11,7 +11,7 @@ Prototipo académico del MVP de **PetCare**, basada en la identidad y wireframes
    ```
 
 2. Abre `http://localhost:8000` en un navegador moderno.
-3. En el catálogo, abre el servicio de Clínica Huellas, elige «Enviar solicitud» y completa el formulario para Luna. Al guardar, se abre «Mis solicitudes».
+3. En el catálogo, elige Clínica Huellas, Patitas & Estilo o Rutas con Cola. Revisa su ficha, elige «Enviar solicitud» y completa el formulario para Luna. Al guardar, «Mis solicitudes» muestra el establecimiento y el servicio elegidos.
 
 > Las fuentes **Manrope** e **Inter** se solicitan a Google Fonts. Si no hay conexión, se utilizan fuentes alternativas del sistema. Todos los demás recursos son locales.
 
@@ -34,6 +34,8 @@ petcare/
 │   ├── components.css
 │   └── styles.css
 ├── js/
+│   ├── catalogo.js
+│   ├── servicio.js
 │   ├── servicios.js
 │   ├── mis-solicitudes.js
 │   ├── solicitud.js
@@ -45,6 +47,12 @@ petcare/
 │   └── service-walk.svg
 └── README.md
 ```
+
+## Segunda iteración
+
+- Cada tarjeta abre su propia ficha, con especialidades y procedimientos, modalidad, profesionales, mascotas admitidas, condiciones y duración aproximada.
+- La ficha y el formulario comparten el parámetro `servicio` de la URL. Si falta o es inválido, se vuelve al catálogo para elegir un servicio.
+- Los nuevos registros conservan el nombre del establecimiento y del servicio. El historial sigue mostrando los registros de la primera iteración con los datos que se guardaron entonces.
 
 ## Identidad visual
 
@@ -77,11 +85,11 @@ Las variables se definen en `css/tokens.css`, los componentes en `css/components
 - El formulario requiere mascota, fecha y hora. Permite una nota opcional y acepta fechas desde el día actual según la fecha local del navegador.
 - Las solicitudes se guardan como JSON en `localStorage` con estado inicial Pendiente. El historial conserva los registros al recargar y los filtra por estado.
 - Los datos se mantienen en el mismo navegador, perfil y origen. Si se borra el almacenamiento del sitio, se pierde el historial. Mantén la misma dirección y puerto al volver a abrir el proyecto.
-- El proyecto usa HTML, CSS y JavaScript vanilla. La primera iteración funciona con Clínica Huellas y Luna como datos predefinidos y carece de backend, cuentas y envío a proveedores. Los controles del proveedor son ilustrativos.
+- El proyecto usa HTML, CSS y JavaScript vanilla. La demostración usa a Luna como mascota predefinida y funciona sin backend, cuentas ni envío a proveedores. Los controles del proveedor son ilustrativos.
 - No se manejan pagos, reseñas, GPS en vivo, historiales médicos ni sincronización de calendarios.
 - Los establecimientos y las mascotas de la demostración son ficticios.
 - Las pantallas son responsive a anchos móviles, pero se requiere evaluación de accesibilidad y pruebas manuales antes de declarar conformidad WCAG 2.2 AA.
-- No se realizaron pruebas de usabilidad reales como parte de esta maqueta: cualquier iteración descrita en el documento académico debe diferenciarse de resultados observados.
+- La segunda iteración incorpora los hallazgos de las pruebas exploratorias sobre la información de las fichas y la correspondencia entre cada tarjeta y su establecimiento.
 
 ## Referencia Figma
 
