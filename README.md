@@ -1,12 +1,17 @@
 # PetCare — Maqueta visual HTML, CSS y JavaScript
 
-Maqueta académica estática del MVP de **PetCare**, basada en la identidad y wireframes construidos en Figma.
+Prototipo académico del MVP de **PetCare**, basada en la identidad y wireframes construidos en Figma.
 
 ## Abrir
 
-1. Descomprime `petcare.zip`.
-2. Abre `index.html` en un navegador moderno. No necesita servidor, instalación, compilación ni dependencias JavaScript.
-3. Navega mediante los enlaces a las páginas dentro de `pages/`.
+1. Desde la raíz del proyecto, inicia el servidor estático de Python.
+
+   ```sh
+   python3 -m http.server 8000
+   ```
+
+2. Abre `http://localhost:8000` en un navegador moderno.
+3. En el catálogo, abre el servicio de Clínica Huellas, elige «Enviar solicitud» y completa el formulario para Luna. Al guardar, se abre «Mis solicitudes».
 
 > Las fuentes **Manrope** e **Inter** se solicitan a Google Fonts. Si no hay conexión, se utilizan fuentes alternativas del sistema. Todos los demás recursos son locales.
 
@@ -31,7 +36,8 @@ petcare/
 ├── js/
 │   ├── servicios.js
 │   ├── mis-solicitudes.js
-│   └── solicitud.js
+│   ├── solicitud.js
+│   └── storage.js
 ├── assets/
 │   ├── hero-pets.svg
 │   ├── service-vet.svg
@@ -60,18 +66,20 @@ Las variables se definen en `css/tokens.css`, los componentes en `css/components
 | RF-02: perfiles de mascotas | `mis-mascotas.html` |
 | RF-03: publicar/editar servicios | `proveedor.html`, `editar-servicio.html` (vista de edición) |
 | RF-04: explorar y filtrar | `index.html` (filtrado por categoría y zona) |
-| RF-05: enviar solicitud | `solicitud.html` (fecha mínima: hoy, según la fecha local del navegador) |
+| RF-05: enviar solicitud | `solicitud.html` (validación y guardado local) |
 | RF-06: estado inicial Pendiente | `solicitud.html`, `mis-solicitudes.html` |
 | RF-07: aceptar/rechazar como proveedor | `proveedor.html` (controles ilustrativos) |
-| RF-08: historial y estados | `mis-solicitudes.html` (filtrado por estado) |
+| RF-08: historial y estados | `mis-solicitudes.html` (historial local con las más recientes primero y filtrado por estado) |
 | RF-09: moderación | Mencionada como regla en `editar-servicio.html`; **no se ha diseñado una pantalla de administración**. |
 
 ## Alcance técnico y limitaciones
 
-- Maqueta con JavaScript vanilla, sin backend, persistencia ni autenticación. Los filtros actúan sobre los datos de ejemplo y el campo de fecha establece el día actual como mínimo.
-- Los controles de formulario no guardan información; los enlaces identificados como “demostración” llevan a pantallas con datos predefinidos.
+- El formulario requiere mascota, fecha y hora. Permite una nota opcional y acepta fechas desde el día actual según la fecha local del navegador.
+- Las solicitudes se guardan como JSON en `localStorage` con estado inicial Pendiente. El historial conserva los registros al recargar y los filtra por estado.
+- Los datos se mantienen en el mismo navegador, perfil y origen. Si se borra el almacenamiento del sitio, se pierde el historial. Mantén la misma dirección y puerto al volver a abrir el proyecto.
+- El proyecto usa HTML, CSS y JavaScript vanilla. La primera iteración funciona con Clínica Huellas y Luna como datos predefinidos y carece de backend, cuentas y envío a proveedores. Los controles del proveedor son ilustrativos.
 - No se manejan pagos, reseñas, GPS en vivo, historiales médicos ni sincronización de calendarios.
-- El contenido de establecimientos, fechas, mascotas y solicitudes es **ficticio**.
+- Los establecimientos y las mascotas de la demostración son ficticios.
 - Las pantallas son responsive a anchos móviles, pero se requiere evaluación de accesibilidad y pruebas manuales antes de declarar conformidad WCAG 2.2 AA.
 - No se realizaron pruebas de usabilidad reales como parte de esta maqueta: cualquier iteración descrita en el documento académico debe diferenciarse de resultados observados.
 
@@ -79,4 +87,4 @@ Las variables se definen en `css/tokens.css`, los componentes en `css/components
 
 [PetCare — Identidad visual, UIKit y wireframes](https://www.figma.com/design/keGCOrGQcU0b1EUvRFGeXA)
 
-Este código es la interpretación estática de la propuesta. La implementación HTML/CSS se refinó respecto a los wireframes; las mejoras no están sincronizadas automáticamente con el archivo de Figma.
+Este código es la implementación de la propuesta. La implementación HTML/CSS se refinó respecto a los wireframes; las mejoras no están sincronizadas automáticamente con el archivo de Figma.
